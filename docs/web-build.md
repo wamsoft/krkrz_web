@@ -25,6 +25,18 @@ config.cf / messages.json / フォント / SysInitScript.tjs などのエンジ�
 
 埋め込みに戻すには `-DKRKRZ_EMSCRIPTEN_EMBED_RESOURCE=ON` (core 側のオプション) を指定します。
 
+## Elements を外す
+
+Elements のダイアログ (`ElementsDialog` / `ElementsPanel`) は既定で入ります。使わないタイトル向けには、
+外したバイナリを作れます。
+
+```bash
+CMAKEOPT='-DKRKRZ_USE_ELEMENTS=OFF' make prebuild build
+```
+
+外すと `ElementsDialog` / `ElementsPanel` のクラスが無くなります。Web 版は代わりの `PocketDialog` も
+既定で入らないので、ゲーム画面に重ねるダイアログは使えません。
+
 ## サンプル (データ埋め込み構成)
 
 > この節はサンプル / データ埋め込み構成 (`make run` のサンプルランチャ) の説明です。

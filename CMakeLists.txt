@@ -152,7 +152,8 @@ set(CMAKE_DISABLE_FIND_PACKAGE_OpenMP TRUE)
 # モーダル系 (showModal* / navigator フロー / -userconf) はメインスレッドの
 # ネストポンプループが wasm で回せないため、core 側 SDLElementsModalRunner の
 # __EMSCRIPTEN__ ガードで実行時に失敗を返す
-set(KRKRZ_USE_ELEMENTS ON CACHE BOOL "" FORCE)
+# 使わないプロジェクトでは -DKRKRZ_USE_ELEMENTS=OFF で外せる
+option(KRKRZ_USE_ELEMENTS "embed Elements dialog UI" ON)
 # movie-player (libvpx) は wasm 初期スコープ外。VideoOverlay はスタブ化
 set(KRKRZ_USE_MOVIE OFF CACHE BOOL "" FORCE)
 # テキスト読み込みエンコーディングは UTF-8 固定バイナリにしておき、Shift-JIS
