@@ -551,6 +551,10 @@ if (typeof window !== 'undefined') {
     var demo = params.get('demo');
     if (demo && /^[A-Za-z0-9_\-]+$/.test(demo)) args.push('-demo=' + demo);
 
+    // ?stddialog=elements : System.inform / confirm などの画面を Elements で出す (-stddialog=。既定は PocketDialog)
+    var stddialog = params.get('stddialog');
+    if (stddialog && /^[a-z]+$/.test(stddialog)) args.push('-stddialog=' + stddialog);
+
     var sample = params.get('sample');
     if (sample && !/^[A-Za-z0-9_\-]+$/.test(sample)) sample = null;
 

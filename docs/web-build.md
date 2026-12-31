@@ -88,6 +88,7 @@ URL の次のパラメータを解釈します。
 | `?readencoding=` | 読み込みの文字コード (`-readencoding=`) |
 | `?language=` | 表示言語 (`?language=en` → `-language=en`。無ければブラウザの言語) |
 | `?demo=` | 既定のデモギャラリーを、その名前のデモから始める (`?demo=text_font` → `-demo=text_font`) |
+| `?stddialog=` | `System.inform` / `confirm` などの画面の種類 (`?stddialog=elements` → `-stddialog=elements`。無ければ PocketDialog)。タイトルの既定にするときは web-config.json の `"args"` に書く |
 | `?sample=` | サンプルデータの中のフォルダを指定して起動 |
 | `?drawdevice=` | 描画デバイス (`sdl` / `ogl` / `sdlogl`。既定 `ogl`。`sdl` で従来の SDLDrawDevice) |
 

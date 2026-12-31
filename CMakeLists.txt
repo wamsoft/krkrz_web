@@ -160,6 +160,15 @@ option(KRKRZ_USE_ELEMENTS "embed Elements dialog UI" ON)
 set(KZPOCKET_SDK_TOOLCHAIN "nightly" CACHE STRING "Rust toolchain for PocketJS")
 set(KZPOCKET_SDK_CARGO_ARGS "-Zbuild-std=core,alloc" CACHE STRING "cargo arguments for PocketJS")
 set(KZPOCKET_SDK_RUSTFLAGS "-Ctarget-feature=+atomics,+bulk-memory" CACHE STRING "rustc flags for PocketJS")
+# 配布する wasm に、ビルドした人のホームフォルダー (.cargo / .rustup の場所) を残さない
+if (DEFINED ENV{USERPROFILE})
+    file(TO_CMAKE_PATH "$ENV{USERPROFILE}" _krkrz_web_home)
+else ()
+    set(_krkrz_web_home "$ENV{HOME}")
+endif ()
+if (_krkrz_web_home)
+    list(APPEND KZPOCKET_SDK_RUSTFLAGS "--remap-path-prefix=${_krkrz_web_home}=/home")
+endif ()
 # movie-player (libvpx) は wasm 初期スコープ外。VideoOverlay はスタブ化
 set(KRKRZ_USE_MOVIE OFF CACHE BOOL "" FORCE)
 # テキスト読み込みエンコーディングは UTF-8 固定バイナリにしておき、Shift-JIS
