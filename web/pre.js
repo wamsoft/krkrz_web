@@ -546,6 +546,10 @@ if (typeof window !== 'undefined') {
     //                  ドキュメントサイトの英語ページから埋め込みデモへ言語を渡すのに使う。
     var lang = params.get('language');
     if (lang && /^[A-Za-z0-9\-]+$/.test(lang)) args.push('-language=' + lang);
+    // ?demo=<name> : デモギャラリーを、そのデモから始める (-demo=。krkrz_dev の demolib が読む)。
+    //                  ドキュメントサイトのサンプル一覧から、1 つずつ開くのに使う。
+    var demo = params.get('demo');
+    if (demo && /^[A-Za-z0-9_\-]+$/.test(demo)) args.push('-demo=' + demo);
 
     var sample = params.get('sample');
     if (sample && !/^[A-Za-z0-9_\-]+$/.test(sample)) sample = null;

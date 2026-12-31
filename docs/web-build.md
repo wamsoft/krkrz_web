@@ -87,6 +87,7 @@ URL の次のパラメータを解釈します。
 | `?webproject=1` | web:// のプロジェクトとして起動 |
 | `?readencoding=` | 読み込みの文字コード (`-readencoding=`) |
 | `?language=` | 表示言語 (`?language=en` → `-language=en`。無ければブラウザの言語) |
+| `?demo=` | 既定のデモギャラリーを、その名前のデモから始める (`?demo=text_font` → `-demo=text_font`) |
 | `?sample=` | サンプルデータの中のフォルダを指定して起動 |
 | `?drawdevice=` | 描画デバイス (`sdl` / `ogl` / `sdlogl`。既定 `ogl`。`sdl` で従来の SDLDrawDevice) |
 
