@@ -34,8 +34,22 @@ Elements のダイアログ (`ElementsDialog` / `ElementsPanel`) は既定で入
 CMAKEOPT='-DKRKRZ_USE_ELEMENTS=OFF' make prebuild build
 ```
 
-外すと `ElementsDialog` / `ElementsPanel` のクラスが無くなります。Web 版は代わりの `PocketDialog` も
-既定で入らないので、ゲーム画面に重ねるダイアログは使えません。
+外すと `ElementsDialog` / `ElementsPanel` のクラスが無くなります。標準の入力画面 `PocketDialog` と、
+`System.confirm` などの画面はそのまま使えます。
+
+## PocketDialog の部品
+
+`PocketDialog` は既定で入ります。画面の部品 (PocketJS) はビルドのときにソースから作るので、次が要ります。
+1 度作れば共通の置き場に残り、次からは作り直しません。
+
+- [bun](https://bun.sh/)
+- Rust の nightly と `rust-src` (`rustup toolchain install nightly --component rust-src`)
+
+用意しないときは、`PocketDialog` を外します。
+
+```bash
+CMAKEOPT='-DKRKRZ_USE_POCKETDIALOG=OFF' make prebuild build
+```
 
 ## サンプル (データ埋め込み構成)
 

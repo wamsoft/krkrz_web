@@ -141,6 +141,7 @@ itch.io は「SharedArrayBuffer support」を有効にすれば配信できま�
 | スレッド (Timer / サウンド / 画像ロード) | ○ pthread + SharedArrayBuffer |
 | TJS 例外 | ○ `-fwasm-exceptions` (必須。外すと TJS のエラーで即 abort します) |
 | 静的プラグイン | ○ csvParser / getSample / json / KAGParserEx / layerExBTOA / layerExImage / layerExRaster / layerExVector / saveStruct / scriptsEx / shrinkCopy / getLangName / textrender / tjsDataPack / tlgSliceLoader / psbfile / extrans / extNagano |
+| PocketDialog (標準の入力画面) | ○ ビルドに bun と Rust の nightly が要ります ([docs/web-build.md](docs/web-build.md)) |
 | Elements ダイアログ | ○ overlay 系に加えて**モーダル系 (showModal\*) も動きます**。既定の Asyncify は全ブラウザで動作 (`-DKRKRZ_WEB_ASYNC_BACKEND=JSPI` で JSPI 版。Chrome/Edge 137 以降に限ります) |
 | セーブデータ (`user://`) | ○ IndexedDB へ自動で永続化します。リロード・再起動をまたいで残ることを確認済み ([docs/web-save-data.md](docs/web-save-data.md)) |
 | 動画 (VideoOverlay) | ○ ブラウザの `<video>` で再生します ([docs/web-video.md](docs/web-video.md)) |

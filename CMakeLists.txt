@@ -154,6 +154,12 @@ set(CMAKE_DISABLE_FIND_PACKAGE_OpenMP TRUE)
 # __EMSCRIPTEN__ ガードで実行時に失敗を返す
 # 使わないプロジェクトでは -DKRKRZ_USE_ELEMENTS=OFF で外せる
 option(KRKRZ_USE_ELEMENTS "embed Elements dialog UI" ON)
+# 標準の入力画面 (PocketDialog) は core の既定で入る。PocketJS の C SDK は kzpocket が作る (要 bun・Rust nightly・rust-src)。
+# スレッド (共有メモリ) 付きの wasm にリンクするので、core / alloc ごと atomics 付きで作る
+# 用意できない環境では -DKRKRZ_USE_POCKETDIALOG=OFF で外せる
+set(KZPOCKET_SDK_TOOLCHAIN "nightly" CACHE STRING "Rust toolchain for PocketJS")
+set(KZPOCKET_SDK_CARGO_ARGS "-Zbuild-std=core,alloc" CACHE STRING "cargo arguments for PocketJS")
+set(KZPOCKET_SDK_RUSTFLAGS "-Ctarget-feature=+atomics,+bulk-memory" CACHE STRING "rustc flags for PocketJS")
 # movie-player (libvpx) は wasm 初期スコープ外。VideoOverlay はスタブ化
 set(KRKRZ_USE_MOVIE OFF CACHE BOOL "" FORCE)
 # テキスト読み込みエンコーディングは UTF-8 固定バイナリにしておき、Shift-JIS

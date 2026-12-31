@@ -148,6 +148,7 @@ headers. itch.io can host it once "SharedArrayBuffer support" is turned on.
 | Threads (Timer / sound / image loading) | ○ pthreads + SharedArrayBuffer |
 | TJS exceptions | ○ `-fwasm-exceptions` (required; without it a TJS error aborts immediately) |
 | Static plugins | ○ csvParser / getSample / json / KAGParserEx / layerExBTOA / layerExImage / layerExRaster / layerExVector / saveStruct / scriptsEx / shrinkCopy / getLangName / textrender / tjsDataPack / tlgSliceLoader / psbfile / extrans / extNagano |
+| PocketDialog (the standard input screen) | ○ Building it needs bun and nightly Rust ([docs/web-build.md](docs/web-build.md)) |
 | Elements dialogs | ○ Besides the overlay kind, **modal ones (showModal\*) also work**. The default Asyncify works in every browser (`-DKRKRZ_WEB_ASYNC_BACKEND=JSPI` gives the JSPI version, limited to Chrome/Edge 137 or later) |
 | Save data (`user://`) | ○ Persisted to IndexedDB automatically. Verified to survive reloads and restarts ([docs/web-save-data.md](docs/web-save-data.md)) |
 | Movies (VideoOverlay) | ○ Played with the browser's `<video>` ([docs/web-video.md](docs/web-video.md)) |
