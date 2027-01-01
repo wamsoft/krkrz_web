@@ -1,4 +1,4 @@
-<!-- source_hash: 3f62a8d5c3bd -->
+<!-- source_hash: b8c5bc8d09b9 -->
 # krkrz_web — Kirikiri Z for the browser
 
 [日本語](README.md) | English
